@@ -1,11 +1,7 @@
 import Data.List
+import Data.Maybe
 
-foo 'o' = 1
-foo 'y' = 2
-foo 'g' = 3
-foo 'b' = 4
-foo 'v' = 5
-foo 'r' = 6
+foo c = fromJust . lookup c $ zip "oygbvr" [1..]
 
 step i j = if j<=i then 6+j-i else j-i
 
